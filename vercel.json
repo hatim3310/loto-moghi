@@ -1,6 +1,9 @@
 {
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/" }
+  "builds": [
+    {
+      "src": "*",
+      "use": "@vercel/static"
+    }
   ],
   "headers": [
     {
