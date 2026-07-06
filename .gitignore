@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+*.egg-info/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Excel (fichier généré localement, pas besoin sur Vercel)
+*.xlsx
+
+# Temp
+loto_html.txt
+
+# Node (si Vercel ajoute node_modules)
+node_modules/
+
+# Agent files
+.agent.md

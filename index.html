@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loto Moghi — Dashboard Analytique</title>
+    <meta name="description" content="Dashboard analytique du Loto Marocain : historique complet 2023-2026, numéros chauds et froids, recherche par date.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- Background Effects -->
+    <div class="glow glow--cyan"></div>
+    <div class="glow glow--orange"></div>
+    <div class="noise-overlay"></div>
+
+    <main class="container">
+
+        <!-- Header -->
+        <header class="header" id="header">
+            <div class="header__brand">
+                <h1 class="logo">LOTO<span class="logo__accent">MOGHI</span></h1>
+                <p class="tagline">Intelligence Analytique du Loto Marocain</p>
+            </div>
+            <div class="header__meta">
+                <span class="badge badge--live" id="badgeTotal">— tirages</span>
+                <span class="badge badge--muted" id="badgePeriode">2023 – 2026</span>
+            </div>
+        </header>
+
+        <!-- Search Panel -->
+        <section class="panel panel--search glass" id="searchPanel">
+            <div class="panel__inner">
+                <div class="search-field">
+                    <label class="search-field__label" for="dateInput">Rechercher un tirage par date</label>
+                    <div class="search-field__wrapper">
+                        <svg class="search-field__icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                        <input type="text" id="dateInput" class="search-field__input" placeholder="JJ/MM/AAAA — ex: 01/01/2024" autocomplete="off">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Result -->
+        <section class="panel panel--result glass hidden" id="resultPanel">
+            <h2 class="panel__title">Tirage du <span id="resDate" class="text-accent">—</span></h2>
+            <div class="result-grid">
+                <div class="balls-row">
+                    <div class="ball" id="ball1">-</div>
+                    <div class="ball" id="ball2">-</div>
+                    <div class="ball" id="ball3">-</div>
+                    <div class="ball" id="ball4">-</div>
+                    <div class="ball" id="ball5">-</div>
+                    <div class="ball" id="ball6">-</div>
+                    <div class="ball ball--comp" id="ballComp" title="Complémentaire">-</div>
+                </div>
+                <div class="result-meta">
+                    <div class="result-meta__item">
+                        <span class="result-meta__label">Joker</span>
+                        <span class="result-meta__value result-meta__value--joker" id="resJoker">—</span>
+                    </div>
+                    <div class="result-meta__item">
+                        <span class="result-meta__label">Pairs</span>
+                        <span class="result-meta__value" id="resPairs">—</span>
+                    </div>
+                    <div class="result-meta__item">
+                        <span class="result-meta__label">Impairs</span>
+                        <span class="result-meta__value" id="resImpairs">—</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Grid -->
+        <section class="stats-grid" id="statsGrid">
+
+            <!-- Hot Numbers -->
+            <div class="card glass card--hot" id="cardHot">
+                <div class="card__header">
+                    <span class="card__icon">🔥</span>
+                    <div>
+                        <h3 class="card__title">Numéros Chauds</h3>
+                        <p class="card__desc">Top 5 – les plus fréquents</p>
+                    </div>
+                </div>
+                <div class="card__numbers" id="hotList">
+                    <span class="skeleton-badge"></span>
+                    <span class="skeleton-badge"></span>
+                    <span class="skeleton-badge"></span>
+                </div>
+            </div>
+
+            <!-- Cold Numbers -->
+            <div class="card glass card--cold" id="cardCold">
+                <div class="card__header">
+                    <span class="card__icon">❄️</span>
+                    <div>
+                        <h3 class="card__title">Numéros Froids</h3>
+                        <p class="card__desc">Top 5 – les moins fréquents</p>
+                    </div>
+                </div>
+                <div class="card__numbers" id="coldList">
+                    <span class="skeleton-badge"></span>
+                    <span class="skeleton-badge"></span>
+                    <span class="skeleton-badge"></span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- History Table -->
+        <section class="panel panel--table glass" id="historyPanel">
+            <div class="panel__header">
+                <h2 class="panel__title">Historique Complet</h2>
+                <span class="badge badge--muted" id="tableBadge">Chargement…</span>
+            </div>
+            <div class="table-wrap">
+                <table class="data-table" id="dataTable">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>N1</th>
+                            <th>N2</th>
+                            <th>N3</th>
+                            <th>N4</th>
+                            <th>N5</th>
+                            <th>N6</th>
+                            <th class="th--comp">Comp.</th>
+                            <th class="th--joker">Joker</th>
+                            <th>P</th>
+                            <th>I</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Données issues de <a href="https://www.eloterie.ma" target="_blank" rel="noopener">eloterie.ma</a> — Dashboard conçu par <strong>LOTO MOGHI</strong></p>
+        </footer>
+
+    </main>
+</body>
+</html>
